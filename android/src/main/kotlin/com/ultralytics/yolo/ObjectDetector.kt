@@ -363,14 +363,17 @@ class ObjectDetector(
                 )
                 
                 // Ensure coordinates are valid
-                if (rect.left >= 0 && rect.top >= 0 && 
-                    rect.right <= origWidth && rect.bottom <= origHeight &&
-                    rect.width() > 0 && rect.height() > 0) {
+                // if (rect.left >= 0 && rect.top >= 0 && 
+                //     rect.right <= origWidth && rect.bottom <= origHeight &&
+                //     rect.width() > 0 && rect.height() > 0) {
                     
-                    val classIdx = boxArray[5].toInt()
-                    val label = if (classIdx in labels.indices) labels[classIdx] else "Unknown"
-                    boxes.add(Box(classIdx, label, boxArray[4], rect, normRect))
-                }
+                //     val classIdx = boxArray[5].toInt()
+                //     val label = if (classIdx in labels.indices) labels[classIdx] else "Unknown"
+                //     boxes.add(Box(classIdx, label, boxArray[4], rect, normRect))
+                // }
+                val classIdx = boxArray[5].toInt()
+                val label = if (classIdx in labels.indices) labels[classIdx] else "Unknown"
+                boxes.add(Box(classIdx, label, boxArray[4], rect, normRect))
             }
         }
 
